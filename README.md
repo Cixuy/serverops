@@ -315,14 +315,24 @@ POST /alerts/{alertId}/analyze
 - `GET /api/v1/servers` / `GET /api/v1/servers/{id}` —— 查询服务器
 - `GET /api/v1/dashboard/summary` —— 数据大屏汇总
 - `POST /api/v1/alert-events` —— Agent 上报告警
+- `GET /api/v1/alert-events/{id}` —— 告警详情（含关联指标、自愈记录）
+- `POST /api/v1/alert-events/{id}/action` —— 告警处置，`actionType` 只能是
+  `AUTO_HEAL` / `MANUAL_RECOVER` / `IGNORE`，其它值一律 400；已关闭的告警返回冲突
 - `POST /api/v1/agent/service-status/report` —— Agent 上报服务状态
 - `POST /api/v1/healing-action-logs` —— Agent 上报自愈执行日志
-- `GET/POST /api/v1/healing-rules`、`/api/v1/service-healing-bindings` —— 自愈规则管理
-- `GET/POST /api/v1/monitor-configs`、`PUT/DELETE /api/v1/monitor-configs/{id}` —— 监控配置增删改查（`PUT /{id}/status` 单独启停）
+- `GET/POST /api/v1/healing-rules` —— 规则列表 / 新建
+- `PUT /api/v1/healing-rules/{id}`、`DELETE /api/v1/healing-rules/{id}` —— 改规则内容 / 删规则
+- `PUT /api/v1/healing-rules/{id}/status` —— 只切换规则的启用状态，不动规则体
+- `GET/POST /api/v1/service-healing-bindings` —— 服务与规则绑定关系列表 / 新建
+- `DELETE /api/v1/service-healing-bindings/{id}` —— 解绑
+- `PUT /api/v1/service-healing-bindings/{id}/status` —— 绑定启停
+- `GET/POST /api/v1/monitor-configs`、`PUT/DELETE /api/v1/monitor-configs/{id}` —— 监控配置增删改查
+- `PUT /api/v1/monitor-configs/{id}/status` —— 单独启停某个监控配置，不动配置体
 - `GET /api/v1/agent/monitor-configs` —— Agent 拉取自己名下的监控配置
 - `GET /api/v1/notification-logs` —— 通知发送记录（按渠道/结果查询）
 - `GET /api/v1/service-status/snapshots`、`/api/v1/service-status/dashboard` —— 服务状态快照与服务大屏
-- `/api/v1/auth/login|logout`、`/api/v1/users` —— 认证与用户管理
+- `POST /api/v1/auth/login` / `POST /api/v1/auth/logout` —— 登录、注销（注销使当前 token 失效）
+- `GET/POST /api/v1/users`、`PUT /api/v1/users/{id}`、`DELETE /api/v1/users/{id}` —— 用户查询 / 新建 / 改资料 / 删除
 
 > 客户端 Agent 的详细采集、缓存重试、告警冷却、自愈执行与 WebSocket 约定见
 > [`client/README.md`](client/README.md)。
