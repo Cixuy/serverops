@@ -154,6 +154,33 @@ POST /alerts/{alertId}/analyze
 
 任一外部服务（LLM / embedding / Chroma）不可用时，`analyze` 主流程仍正常返回（仅缺 RAG 上下文），不会 500。
 
+## 6.1 业务接口一览（除 AI 分析外的全部 Controller 端点）
+
+前端与 Agent 实际调用的 30 个端点全表；统一前缀 `/api/v1`，响应体为 `{code, message, data}`
+（`code=0` 成功）。完整 OpenAPI 见 [`../docs/默认模块.openapi.yaml`](../docs/默认模块.openapi.yaml)。
+
+| 分组 | 端点 | 说明 |
+| --- | --- | --- |
+| 服务器 | `GET /servers`、`GET /servers/{id}` | 列表 / 详情 |
+| 服务器 | `POST /servers/register`、`POST /servers/heartbeat` | Agent 注册、心跳续约 |
+| 指标 | `POST /metrics`、`GET /metrics/query` | Agent 上报 / 按时间窗查询时序指标 |
+| 大屏 | `GET /dashboard/summary` | 主机数、在线数、活跃告警等汇总 |
+| 告警 | `GET /alert-events`、`GET /alert-events/{id}` | 列表 / 详情（含关联指标与自愈记录） |
+| 告警 | `POST /alert-events/{id}/action` | 处置；`actionType` 仅 `AUTO_HEAL`/`MANUAL_RECOVER`/`IGNORE`，其它 400，已关闭 409 |
+| 自愈 | `GET/POST /healing-rules` | 规则列表 / 新建 |
+| 自愈 | `PUT /healing-rules/{id}`、`DELETE /healing-rules/{id}` | 改规则体 / 删规则 |
+| 自愈 | `PUT /healing-rules/{id}/status` | 只切启用状态，不动规则体 |
+| 自愈 | `GET/POST /service-healing-bindings`、`DELETE /service-healing-bindings/{id}` | 绑定列表 / 新建 / 解绑 |
+| 自愈 | `PUT /service-healing-bindings/{id}/status` | 绑定启停 |
+| 监控配置 | `GET/POST /monitor-configs`、`PUT/DELETE /monitor-configs/{id}` | 增删改查 |
+| 监控配置 | `PUT /monitor-configs/{id}/status` | 单独启停某条配置 |
+| 监控配置 | `GET /agent/monitor-configs` | Agent 拉取自己名下的配置 |
+| 服务状态 | `POST /agent/service-status/report` | Agent 上报服务状态 |
+| 服务状态 | `GET /service-status/snapshots`、`GET /service-status/dashboard` | 快照 / 服务大屏 |
+| 通知 | `GET /notification-logs` | 通知发送记录（按渠道/结果筛） |
+| 认证 | `POST /auth/login`、`POST /auth/logout` | 登录；注销使当前 token 失效 |
+| 用户 | `GET/POST /users`、`PUT/DELETE /users/{id}` | 查询 / 新建 / 改资料 / 删除 |
+
 ## 7. 数据库
 
 业务表由项目既有脚本初始化；AI 分析相关需自行执行（由你执行，不在此自动建）：
