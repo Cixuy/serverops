@@ -313,6 +313,8 @@ POST /alerts/{alertId}/analyze
 - `POST /api/v1/servers/register` / `POST /api/v1/servers/heartbeat` —— Agent 注册与心跳
 - `POST /api/v1/metrics` / `GET /api/v1/metrics/query` —— Agent 上报指标、查询时序指标
 - `GET /api/v1/servers` / `GET /api/v1/servers/{id}` —— 查询服务器
+- `DELETE /api/v1/servers/{id}` —— 删除服务器，同时清理该主机的关联 InfluxDB 时序数据
+  （删记录不删指标会留下永远查不到归属的孤儿序列）
 - `GET /api/v1/dashboard/summary` —— 数据大屏汇总
 - `POST /api/v1/alert-events` —— Agent 上报告警
 - `GET /api/v1/alert-events/{id}` —— 告警详情（含关联指标、自愈记录）
